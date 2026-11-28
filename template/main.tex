@@ -1,0 +1,183 @@
+\documentclass[a4paper,12pt,oneside]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[htt]{hyphenat}
+\usepackage{setspace}
+\usepackage[a4paper,left=1.5in,top=0.6in,right=1.0in,bottom=0.8in,headheight=20pt,headsep=0.25in,footskip=0.3in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage[centerlast,small,sc]{caption}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage[compact]{titlesec}
+\usepackage{listings}
+\usepackage{url}
+\usepackage[pdfpagemode={UseOutlines},bookmarks=true,bookmarksopen=true,
+   bookmarksopenlevel=0,bookmarksnumbered=true,hypertexnames=false,
+   colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+   pdfstartview={FitV},unicode,breaklinks=true]{hyperref}
+
+\graphicspath{{Figures/}{assets/}}
+
+% Official UET thesis spacing, pagination, and penalty settings (uet_thesis.cls + uet_thesis.tex)
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\raggedbottom
+\doublehyphendemerits=10000
+\brokenpenalty=10000
+\widowpenalty=9999
+\clubpenalty=9999
+\interfootnotelinepenalty=9999
+\setlength{\captionmargin}{20pt}
+\renewcommand{\arraystretch}{1.2}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{6}
+
+\titlespacing{\section}{0pt}{*0}{*0}
+\titlespacing{\subsection}{0pt}{*0}{*0}
+\titlespacing{\subsubsection}{0pt}{*0}{*0}
+
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em,leftmargin=1.6em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.15em,leftmargin=1.8em}
+
+\definecolor{GuidanceGray}{HTML}{4D4D4D}
+\definecolor{PlaceholderBlue}{HTML}{1F5AA6}
+\definecolor{ExampleGray}{HTML}{F2F4F7}
+
+\hypersetup{
+  pdftitle={{{title}}{{#if subtitle}} - {{subtitle}}{{/if}}},
+  pdfsubject={{{subject}}},
+  pdfkeywords={{{keywords}}}
+}
+\pdfstringdefDisableCommands{\def\quad{ }\let\\\space}
+
+% Running headers (uet_thesis.cls + uet_thesis.tex)
+\fancyhf{}
+\lhead{\slshape\leftmark}
+\rhead{\thepage}
+\pagestyle{fancy}
+\makeatletter
+\renewcommand{\chaptermark}[1]{\markboth{\@chapapp\ \thechapter\ #1}{\@chapapp\ \thechapter\ #1}}
+\makeatother
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+
+\begin{document}
+
+\frontmatter
+
+% --- Official UET Cover / Title Page (uet_thesis.cls) ---
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    \setlength{\parskip}{0pt}
+    {\LARGE \bfseries {{title}}{{#if subtitle}}\\[0.4em]{\large {{subtitle}}}{{/if}}\par}
+    \vfill
+    {{#if show_logo}}
+    \includegraphics{assets/uet_logo.pdf}\par
+    {{/if}}
+    \vfill
+    {Session: {{session}}{{#if project_type}} \quad Project Type: {{project_type}}{{/if}}\par}
+    \bigskip\bigskip
+    {\Large \textbf{Submitted by:}\\[0.3em]
+    {{authors}}\par}
+    \bigskip\bigskip\bigskip
+    {\Large \textbf{Supervised by:}\\[0.3em]
+    {{supervisor}}\par}
+    \vfill
+    {\Large {{department}}\par}
+    {\Large \textbf{{{university}}}\par}
+  \end{center}
+\end{titlepage}
+\clearpage
+
+{{#if abstract}}
+\thispagestyle{empty}
+\begin{center}{\huge\bfseries Abstract\par}\end{center}
+\vspace{1em}
+{{abstract}}
+\vfill\clearpage
+{{/if}}
+
+{{#if declaration}}
+\thispagestyle{plain}
+\null\vfill
+\begin{center}{\huge\bfseries Declaration\par}\end{center}
+\vspace{1em}
+{{declaration}}
+\vfill\vfill\clearpage
+{{/if}}
+
+{{#if dedication}}
+\thispagestyle{plain}
+\null\vfill
+\begin{center}{\Large\slshape {{dedication}}\par}\end{center}
+\vfill\clearpage
+{{/if}}
+
+{{#if acknowledgements}}
+\phantomsection\addcontentsline{toc}{chapter}{Acknowledgments}
+\thispagestyle{plain}
+\vspace*{0.5in}
+\begin{center}{\huge\bfseries Acknowledgments\par}\end{center}
+\vspace{1em}
+{{acknowledgements}}
+\vfill\clearpage
+{{/if}}
+
+% --- Frontmatter Lists (TOC, List of Figures, List of Tables) ---
+\setstretch{1.3}
+\fancyhead{}
+\rhead{\thepage}
+\lhead{\emph{{{document_type}}}}
+\pagestyle{fancy}
+
+{{#if show_toc}}
+\begin{spacing}{1}
+  \setlength{\parskip}{1pt}
+  \tableofcontents
+  \clearpage
+\end{spacing}
+{{/if}}
+
+{{#if show_lof}}
+\phantomsection\addcontentsline{toc}{chapter}{List of Figures}
+\begin{spacing}{1}
+  \setlength{\parskip}{1pt}
+  \listoffigures
+  \clearpage
+\end{spacing}
+{{/if}}
+
+{{#if show_lot}}
+\phantomsection\addcontentsline{toc}{chapter}{List of Tables}
+\begin{spacing}{1}
+  \setlength{\parskip}{1pt}
+  \listoftables
+  \clearpage
+\end{spacing}
+{{/if}}
+
+% --- Main Matter ---
+\mainmatter
+\fancyhead{}
+\lhead{\slshape\leftmark}
+\rhead{\thepage}
+\pagestyle{fancy}
+\onehalfspacing
+
+{{body}}
+
+\end{document}

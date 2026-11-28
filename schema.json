@@ -1,0 +1,55 @@
+{
+  "$schema": "https://litho-md.github.io/schemas/schema.schema.json",
+  "fields": {
+    "title": { "required": true, "description": "Full title of the thesis or FYP document." },
+    "subtitle": { "default": "Final Year Project Design Document" },
+    "document_type": { "default": "Design Document", "description": "Running header label during frontmatter." },
+    "authors": {
+      "type": "array",
+      "required": true,
+      "description": "List of authors as objects ({name, reg}) or plain strings.",
+      "item_template": "{{name}}{{#if reg}} \\quad {{reg}}{{/if}}",
+      "separator": " \\\\\n"
+    },
+    "supervisor": { "required": true, "description": "Project supervisor name and designation." },
+    "session": { "default": "2023--2027", "pattern": "^\\d{4}--?\\d{4}$" },
+    "project_type": { "default": "Development" },
+    "department": { "default": "Department of Computer Science, New Campus" },
+    "university": { "default": "University of Engineering and Technology Lahore, Pakistan" },
+    "subject": { "default": "Final Year Project Document" },
+    "keywords": { "default": "software design, final year project, UET" },
+    "show_logo": { "default": true },
+    "show_toc": { "default": true },
+    "show_lof": { "default": true },
+    "show_lot": { "default": true },
+    "abstract": {},
+    "declaration": {},
+    "acknowledgements": {},
+    "dedication": {}
+  },
+  "shortcodes": {
+    "abstract": {
+      "latex_template": "\\clearpage\\thispagestyle{empty}\\begin{center}{\\huge\\bfseries Abstract\\par}\\end{center}\\vspace{1em}\n{{body}}\n\\vfill\\clearpage"
+    },
+    "declaration": {
+      "latex_template": "\\clearpage\\thispagestyle{plain}\\null\\vfill\\begin{center}{\\huge\\bfseries Declaration\\par}\\end{center}\\vspace{1em}\n{{body}}\n\\vfill\\vfill\\clearpage"
+    },
+    "acknowledgements": {
+      "latex_template": "\\clearpage\\phantomsection\\addcontentsline{toc}{chapter}{Acknowledgments}\\thispagestyle{plain}\\vspace*{0.5in}\\begin{center}{\\huge\\bfseries Acknowledgments\\par}\\end{center}\\vspace{1em}\n{{body}}\n\\vfill\\clearpage"
+    },
+    "dedication": {
+      "latex_template": "\\clearpage\\thispagestyle{plain}\\null\\vfill\\begin{center}{\\Large\\slshape {{body}}\\par}\\end{center}\\vfill\\clearpage"
+    },
+    "certification": {
+      "params": {
+        "degree": { "default": "Bachelor of Science in Computer Science" },
+        "faculty": { "default": "Faculty of Electrical Engineering" }
+      },
+      "latex_template": "\\clearpage\\thispagestyle{plain}\\null\\vfill\n\\begin{center}{\\Large\\bfseries Certification\\par}\\vspace{1.2em}\nThis document is submitted to the Department of Computer Science, New Campus, University of Engineering and Technology, Lahore, in partial fulfillment of the requirements for the degree of \\textbf{{{degree}}} ({{faculty}}).\\end{center}\n{{body}}\n\\vspace{2em}\n\\noindent\\textbf{\\underline{Supervisor}}\\\\[1.5em]\\rule{15em}{0.8pt}\\\\Signature \\& Name\\vspace{2em}\n\\begin{center}\\begin{tabular}{@{}p{0.44\\textwidth}p{0.08\\textwidth}p{0.44\\textwidth}@{}}\n\\textbf{\\underline{Chairman}} & & \\textbf{\\underline{Dean}}\\\\[2.2em]\n\\rule{14em}{0.8pt} & & \\rule{14em}{0.8pt}\\\\\nSignature & & Signature\n\\end{tabular}\\end{center}\n\\vfill\\clearpage"
+    },
+    "abbreviations": {
+      "params": { "title": { "default": "Abbreviations" } },
+      "latex_template": "\\clearpage\\phantomsection\\addcontentsline{toc}{chapter}{{{title}}}\\chapter*{{{title}}}\\markboth{{{title}}}{{{title}}}\n{{body}}\n\\clearpage"
+    }
+  }
+}

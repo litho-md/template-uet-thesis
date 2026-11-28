@@ -1,0 +1,9 @@
+examples/temp.md
+*.pdf
+!assets/*.pdf
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
