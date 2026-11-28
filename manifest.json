@@ -1,5 +1,5 @@
 {
-  "$schema": "https://litho-md.github.io/schemas/manifest.schema.json",
+  "$schema": "https://lithomd.tech/schemas/manifest.schema.json",
   "name": "UET Thesis & FYP Document",
   "version": "1.0.0",
   "description": "Official UET thesis, design document, and FYP report template."

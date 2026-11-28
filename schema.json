@@ -1,5 +1,5 @@
 {
-  "$schema": "https://litho-md.github.io/schemas/schema.schema.json",
+  "$schema": "https://lithomd.tech/schemas/schema.schema.json",
   "fields": {
     "title": { "required": true, "description": "Full title of the thesis or FYP document." },
     "subtitle": { "default": "Final Year Project Design Document" },
