@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/banner.svg?title=UET%20Thesis%20%26%20FYP%20Document%20Template&amp;tagline=Official%20UET%20thesis%20and%20FYP%20template&amp;kicker=TEMPLATE&amp;theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://lithomd.tech/api/svg/banner.svg?title=UET%20Thesis%20%26%20FYP%20Document%20Template&amp;tagline=Official%20UET%20thesis%20and%20FYP%20template&amp;kicker=TEMPLATE">
-    <img src="https://lithomd.tech/api/svg/banner.svg?title=UET%20Thesis%20%26%20FYP%20Document%20Template&amp;tagline=Official%20UET%20thesis%20and%20FYP%20template&amp;kicker=TEMPLATE" alt="UET Thesis & FYP Document Template — Official UET thesis and FYP template">
+    <source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/banner.svg?title=template-uet-thesis&amp;tagline=Official%20UET%20thesis%20and%20FYP%20template&amp;kicker=TEMPLATE&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://lithomd.tech/api/svg/banner.svg?title=template-uet-thesis&amp;tagline=Official%20UET%20thesis%20and%20FYP%20template&amp;kicker=TEMPLATE">
+    <img src="https://lithomd.tech/api/svg/banner.svg?title=template-uet-thesis&amp;tagline=Official%20UET%20thesis%20and%20FYP%20template&amp;kicker=TEMPLATE" alt="template-uet-thesis — Official UET thesis and FYP template">
   </picture>
 </p>
 
